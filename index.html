@@ -1,106 +1,319 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="index.css">
-  <title>project_seafood</title>
+  <meta name="description" content="Samudra Rasa — warung seafood pesisir dengan tangkapan segar dari nelayan lokal. Ikan bakar, udang, kepiting, kerang, dan es teh. Buka 09.00–21.00 WIB.">
+  <meta property="og:title" content="Samudra Rasa — Seafood Segar dari Nelayan Lokal">
+  <meta property="og:description" content="Ikan bakar sambal matah, kepiting saus padang, udang bakar madu. Pesan langsung lewat WhatsApp.">
+  <meta property="og:image" content="img/logo seafood.jpg">
+  <title>Samudra Rasa — Seafood Pesisir</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400;1,9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <nav>
-    <a href="#about">Tentang Kami</a>
-    <a href="#menu">Menu</a>
-    <a href="#pesan">Pesan</a>
-  </nav>
-  <section id="about"></section>
-  <h1 class="judul">Samudra Rasa</h1>
-  <div class="logo">
-    <img src="img/logo seafood.jpg" class="logo">
-  </div>
-  <div class="card">
-    <h1>Tentang Kami</h1>
-    Samudra Rasa adalah restoran seafood yang menyajikan hidangan laut segar langsung dari nelayan lokal. Dengan suasana santai bernuansa laut, kami menghadirkan berbagai menu favorit seperti kepiting saus padang, udang bakar madu, hingga ikan bakar khas pesisir.
-    <p>Kami percaya bahwa makanan laut terbaik berasal dari bahan yang segar dan dimasak dengan resep terbaik.</p>
-  </div>
-  <section id="menu"></section>
-  <h1 class="judul">MENU</h1>
-  <div class="menu_container">
-    
-    <div class="menu_card">
-      <h2>Ikan</h2>
-      <img src="img/ikan.jpg">
-      <ul>
-        <li>Ikan Bakar Sambal Matah -- 35k</li>
-        <li>Ikan Bakar Kecap -- 33k</li>
-        <li>Ikan Goreng Crispy -- 32k</li>
-      </ul>
+
+  <!-- ticker atas -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker__track">
+      <span>Hasil tangkapan hari ini</span><span class="dot">✦</span>
+      <span>Ikan segar langsung dari nelayan lokal</span><span class="dot">✦</span>
+      <span>Buka 09.00–21.00 WIB</span><span class="dot">✦</span>
+      <span>Pesan mudah lewat WhatsApp</span><span class="dot">✦</span>
+      <span>Hasil tangkapan hari ini</span><span class="dot">✦</span>
+      <span>Ikan segar langsung dari nelayan lokal</span><span class="dot">✦</span>
+      <span>Buka 09.00–21.00 WIB</span><span class="dot">✦</span>
+      <span>Pesan mudah lewat WhatsApp</span><span class="dot">✦</span>
     </div>
-    
-    <div class="menu_card">
-      <h2>Udang</h2>
-      <img src="img/udang.jpg">
-      <ul>
-        <li>Udang Saus Padang -- 40k</li>
-        <li>Udang Bakar Madu -- 42k</li>
-        <li>Udang Garlic Butter -- 45k</li>
-      </ul>
+  </div>
+
+  <header class="site-header" id="beranda">
+    <a class="brand" href="#beranda">
+      <img src="img/logo seafood.jpg" alt="Logo Samudra Rasa" class="brand__logo">
+      <span class="brand__text">
+        <strong>Samudra Rasa</strong>
+        <small>warung seafood pesisir</small>
+      </span>
+    </a>
+    <nav class="nav" aria-label="Navigasi utama">
+      <a href="#tentang">Tentang</a>
+      <a href="#menu">Menu</a>
+      <a href="#pesan">Pesan</a>
+      <a href="#kunjungi">Kunjungi</a>
+    </nav>
+    <a class="status" id="statusBuka" href="#kunjungi">
+      <span class="status__dot"></span>
+      <span class="status__label">Memuat jam buka…</span>
+    </a>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__grain" aria-hidden="true"></div>
+      <div class="hero__copy">
+        <p class="hero__kicker"><span class="line"></span> Dari dapur pesisir, untuk meja Anda</p>
+        <h1 class="hero__title" id="hero-title">
+          <span class="hero__title-top">Samudra</span>
+          <span class="hero__title-bottom">Rasa<svg class="squiggle" viewBox="0 0 240 26" preserveAspectRatio="none" aria-hidden="true"><path d="M4 16 C 40 2, 70 28, 110 12 S 180 2, 236 14" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg></span>
+        </h1>
+        <p class="hero__lead">Hidangan laut segar langsung dari nelayan lokal. Dibakar, digoreng, dan disiram bumbu yang berani — dimakan santai sambil dengar debur ombak.</p>
+        <div class="hero__actions">
+          <a class="btn btn--gold" href="#menu">Lihat menu <span aria-hidden="true">→</span></a>
+          <a class="btn btn--ghost" href="https://wa.me/6281317243965" target="_blank" rel="noopener">
+            <img src="img/logo wa.jpg" alt="" width="20" height="20"> Pesan via WhatsApp
+          </a>
+        </div>
+        <dl class="hero__facts">
+          <div>
+            <dt>Jam buka</dt>
+            <dd>09.00 – 21.00 WIB</dd>
+          </div>
+          <div>
+            <dt>Alamat</dt>
+            <dd>Jl. **** *** No.**</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="hero__collage" aria-hidden="false">
+        <figure class="photo photo--ikan" data-tilt>
+          <img src="img/ikan.jpg" alt="Ikan bakar sambal matah di atas piring putih">
+          <figcaption>Ikan bakar · 35rb</figcaption>
+        </figure>
+        <figure class="photo photo--udang" data-tilt>
+          <img src="img/udang.jpg" alt="Udang saus padang dalam mangkuk">
+          <figcaption>Udang saus padang · 40rb</figcaption>
+        </figure>
+        <figure class="photo photo--kepiting" data-tilt>
+          <img src="img/kepiting.jpg" alt="Kepiting saus padang di piring oval">
+          <figcaption>Kepiting saus padang · 70rb</figcaption>
+        </figure>
+
+        <div class="stamp" aria-hidden="true">
+          <svg viewBox="0 0 160 160">
+            <defs>
+              <path id="lingkaran" d="M80,80 m-58,0 a58,58 0 1,1 116,0 a58,58 0 1,1 -116,0"/>
+            </defs>
+            <circle cx="80" cy="80" r="76" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 5"/>
+            <text>
+              <textPath href="#lingkaran" startOffset="0%">SAMUDRA RASA ✦ SEGAR DARI NELAYAN ✦</textPath>
+            </text>
+            <path d="M80 58c10 0 18 7 18 17 0 12-18 26-18 26s-18-14-18-26c0-10 8-17 18-17z" fill="none" stroke="currentColor" stroke-width="2.5"/>
+            <circle cx="80" cy="75" r="5" fill="currentColor"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="hero__waves" aria-hidden="true">
+        <svg viewBox="0 0 1440 120" preserveAspectRatio="none"><path d="M0 70 C 180 20, 320 110, 520 66 S 860 10, 1080 62 S 1320 100, 1440 50 L1440 120 L0 120 Z" fill="#f4ecdc"/></svg>
+      </div>
+    </section>
+
+    <!-- TENTANG -->
+    <section class="about section" id="tentang">
+      <div class="about__head reveal">
+        <p class="section-label">Tentang Kami</p>
+        <h2 class="section-title">Makanan laut terbaik<br>berasal dari bahan <em>segar</em>.</h2>
+      </div>
+      <div class="about__grid">
+        <div class="about__story reveal">
+          <p class="dropcap">Samudra Rasa adalah restoran seafood yang menyajikan hidangan laut segar langsung dari nelayan lokal. Dengan suasana santai bernuansa laut, kami menghadirkan berbagai menu favorit seperti kepiting saus padang, udang bakar madu, hingga ikan bakar khas pesisir.</p>
+          <p>Kami percaya bahwa makanan laut terbaik berasal dari bahan yang segar dan dimasak dengan resep terbaik. Karena itu kami memasak dalam jumlah yang wajar setiap hari, dan memilih ikan yang masih bening matanya.</p>
+          <svg class="signature" viewBox="0 0 220 60" aria-hidden="true"><path d="M8 42c22-30 34-30 28-4s-6 22 10 4 26-26 22-4 2 16 16 2 24-22 22-4 0 12 14 0 20-18 22-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+        </div>
+        <figure class="about__photo reveal">
+          <img src="img/es teh.jpg" alt="Segelas es teh di atas alas bambu dengan latar daun hijau">
+          <figcaption>Es teh tawar manis, penutup wajib setelah makan pedas.</figcaption>
+        </figure>
+        <ul class="about__values reveal">
+          <li>
+            <span class="num">01</span>
+            <div>
+              <h3>Tangkapan harian</h3>
+              <p>Ikan, udang, dan kerang dipilih dari hasil tangkapan nelayan sekitar pelabuhan.</p>
+            </div>
+          </li>
+          <li>
+            <span class="num">02</span>
+            <div>
+              <h3>Bumbu pesisir</h3>
+              <p>Sambal matah, saus padang, dan lada hitam diracik di dapur sendiri setiap pagi.</p>
+            </div>
+          </li>
+          <li>
+            <span class="num">03</span>
+            <div>
+              <h3>Suasana santai</h3>
+              <p>Tanpa dress code, tanpa tergesa. Datang berdua atau bawa keluarga besar, sama-sama enak.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- MENU -->
+    <section class="menu section" id="menu">
+      <div class="menu__head reveal">
+        <p class="section-label">Menu</p>
+        <h2 class="section-title">Pilih lauknya,<br>kami yang <em>panggang</em>.</h2>
+        <p class="menu__note">Harga dalam ribu rupiah. Menu bisa berubah mengikuti hasil tangkapan hari ini.</p>
+      </div>
+
+      <div class="menu__tabs" role="tablist" aria-label="Kategori menu">
+        <button class="tab is-active" role="tab" aria-selected="true" aria-controls="panel-ikan" id="tab-ikan" data-panel="panel-ikan" data-img="img/ikan.jpg" data-alt="Ikan bakar sambal matah" data-caption="Ikan bakar arang, sambal matah, lalapan segar.">Ikan</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="panel-udang" id="tab-udang" data-panel="panel-udang" data-img="img/udang.jpg" data-alt="Udang saus padang" data-caption="Udang ukuran sedang, saus padang kental dan pedas.">Udang</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="panel-kepiting" id="tab-kepiting" data-panel="panel-kepiting" data-img="img/kepiting.jpg" data-alt="Kepiting saus padang" data-caption="Kepiting utuh, disiram saus padang merah yang pekat.">Kepiting</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="panel-kerang" id="tab-kerang" data-panel="panel-kerang" data-img="img/kerang.jpg" data-alt="Kerang saus tiram dengan jagung manis" data-caption="Kerang hijau, jagung manis, dan cumi dalam satu wajan.">Kerang</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="panel-minuman" id="tab-minuman" data-panel="panel-minuman" data-img="img/es teh.jpg" data-alt="Es teh manis" data-caption="Es teh manis, diseduh setiap pesanan masuk.">Minuman</button>
+      </div>
+
+      <div class="menu__board reveal">
+        <figure class="menu__photo">
+          <img id="menuPhoto" src="img/ikan.jpg" alt="Ikan bakar sambal matah">
+          <figcaption id="menuCaption">Ikan bakar arang, sambal matah, lalapan segar.</figcaption>
+        </figure>
+
+        <div class="menu__panels">
+          <div class="menu-panel is-active" id="panel-ikan" role="tabpanel" aria-labelledby="tab-ikan">
+            <h3>Ikan</h3>
+            <ul class="dish-list">
+              <li><span class="dish-name">Ikan Bakar Sambal Matah</span><span class="dish-dots"></span><span class="dish-price">35rb</span><p>Dibakar di atas arang, disiram sambal matah mentah yang wangi serai.</p></li>
+              <li><span class="dish-name">Ikan Bakar Kecap</span><span class="dish-dots"></span><span class="dish-price">33rb</span><p>Bumbu kecap manis meresap sampai daging, tepinya sedikit gosong.</p></li>
+              <li><span class="dish-name">Ikan Goreng Crispy</span><span class="dish-dots"></span><span class="dish-price">32rb</span><p>Digoreng kering dan renyah, cocok dengan sambal kecap.</p></li>
+            </ul>
+          </div>
+          <div class="menu-panel" id="panel-udang" role="tabpanel" aria-labelledby="tab-udang" hidden>
+            <h3>Udang</h3>
+            <ul class="dish-list">
+              <li><span class="dish-name">Udang Saus Padang</span><span class="dish-dots"></span><span class="dish-price">40rb</span><p>Saus padang pedas-manis dengan potongan bawang dan cabai merah.</p></li>
+              <li><span class="dish-name">Udang Bakar Madu</span><span class="dish-dots"></span><span class="dish-price">42rb</span><p>Dilumuri madu dan kecap, dibakar sampai kulitnya lengket manis.</p></li>
+              <li><span class="dish-name">Udang Garlic Butter</span><span class="dish-dots"></span><span class="dish-price">45rb</span><p>Mentega leleh dengan bawang putih cincang yang melimpah.</p></li>
+            </ul>
+          </div>
+          <div class="menu-panel" id="panel-kepiting" role="tabpanel" aria-labelledby="tab-kepiting" hidden>
+            <h3>Kepiting</h3>
+            <ul class="dish-list">
+              <li><span class="dish-name">Kepiting Saus Padang</span><span class="dish-dots"></span><span class="dish-price">70rb</span><p>Kepiting utuh, saus padang pekat, disajikan dengan alat pemecah cangkang.</p></li>
+              <li><span class="dish-name">Kepiting Lada Hitam</span><span class="dish-dots"></span><span class="dish-price">72rb</span><p>Lada hitam tumbuk kasar, sedikit pedas dan harum.</p></li>
+            </ul>
+          </div>
+          <div class="menu-panel" id="panel-kerang" role="tabpanel" aria-labelledby="tab-kerang" hidden>
+            <h3>Kerang</h3>
+            <ul class="dish-list">
+              <li><span class="dish-name">Kerang Saus Tiram</span><span class="dish-dots"></span><span class="dish-price">28rb</span><p>Kerang hijau dengan saus tiram, jahe, dan sedikit jagung manis.</p></li>
+              <li><span class="dish-name">Kerang Saus Pedas</span><span class="dish-dots"></span><span class="dish-price">30rb</span><p>Cabai rawit, tomat, dan daun jeruk. Pedasnya nampol, minta es teh.</p></li>
+            </ul>
+          </div>
+          <div class="menu-panel" id="panel-minuman" role="tabpanel" aria-labelledby="tab-minuman" hidden>
+            <h3>Minuman</h3>
+            <ul class="dish-list">
+              <li><span class="dish-name">Es Teh</span><span class="dish-dots"></span><span class="dish-price">5rb</span><p>Teh tubruk diseduh setiap pesanan masuk, gula bisa minta sedikit.</p></li>
+              <li><span class="dish-name">Es Jeruk</span><span class="dish-dots"></span><span class="dish-price">5rb</span><p>Jeruk peras segar, asam manisnya pas untuk menetralkan pedas.</p></li>
+              <li><span class="dish-name">Es Kelapa</span><span class="dish-dots"></span><span class="dish-price">8rb</span><p>Air kelapa muda dengan daging kelapa yang dikeruk.</p></li>
+            </ul>
+          </div>
+          <p class="menu__hint">Lapar duluan? <a href="#pesan">Susun pesanan di bawah</a>, lalu kirim lewat WhatsApp.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PESAN -->
+    <section class="order section" id="pesan">
+      <div class="order__head reveal">
+        <p class="section-label">Pesan</p>
+        <h2 class="section-title">Susun pesanan,<br>kirim lewat <em>WhatsApp</em>.</h2>
+        <p class="order__lead">Pilih menu dan jumlahnya. Kami siapkan pesan berisi rincian dan total harga, tinggal Anda tekan kirim.</p>
+      </div>
+
+      <div class="order__grid">
+        <div class="order__picker" id="orderPicker" aria-label="Daftar menu untuk dipesan"></div>
+
+        <aside class="order__ticket" aria-live="polite">
+          <div class="ticket__tear" aria-hidden="true"></div>
+          <p class="ticket__title">Pesanan Anda</p>
+          <ul class="ticket__list" id="ticketList">
+            <li class="ticket__empty">Belum ada pesanan. Pilih menu di sebelah kiri.</li>
+          </ul>
+          <div class="ticket__total">
+            <span>Total</span>
+            <strong id="ticketTotal">Rp0</strong>
+          </div>
+          <label class="ticket__field">
+            <span>Catatan (opsional)</span>
+            <input type="text" id="orderNote" maxlength="120" placeholder="Contoh: sambal dipisah, tanpa gula">
+          </label>
+          <a class="btn btn--wa" id="waOrder" href="https://wa.me/6281317243965" target="_blank" rel="noopener">
+            <img src="img/logo wa.jpg" alt="" width="22" height="22">
+            Kirim pesanan via WhatsApp
+          </a>
+          <p class="ticket__foot">Pembayaran di tempat atau transfer. Pesanan diantar/diambil sesuai kesepakatan lewat chat.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- KUNJUNGI -->
+    <section class="visit section" id="kunjungi">
+      <div class="visit__grid">
+        <div class="visit__info reveal">
+          <p class="section-label">Kunjungi Kami</p>
+          <h2 class="section-title">Mampir,<br>meja masih <em>kosong</em>.</h2>
+          <div class="visit__rows">
+            <div class="visit__row">
+              <span class="visit__key">Alamat</span>
+              <span class="visit__val">Jl. **** *** No.**</span>
+            </div>
+            <div class="visit__row">
+              <span class="visit__key">Jam buka</span>
+              <span class="visit__val">Setiap hari, 09.00 – 21.00 WIB</span>
+            </div>
+            <div class="visit__row">
+              <span class="visit__key">WhatsApp</span>
+              <a class="visit__val" href="https://wa.me/6281317243965" target="_blank" rel="noopener">+62 813-1724-3965</a>
+            </div>
+            <div class="visit__row">
+              <span class="visit__key">Instagram</span>
+              <a class="visit__val" href="https://instagram.com/" target="_blank" rel="noopener">@</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="visit__card reveal">
+          <div class="visit__card-top">
+            <img src="img/logo seafood.jpg" alt="" class="visit__logo">
+            <p>Samudra Rasa<br><em>warung seafood pesisir</em></p>
+          </div>
+          <div class="visit__map" aria-hidden="true">
+            <svg viewBox="0 0 360 190" preserveAspectRatio="none">
+              <path d="M0 40 C 60 10, 100 70, 170 44 S 290 12, 360 52" fill="none" stroke="rgba(7,42,71,.35)" stroke-width="2" stroke-dasharray="4 6"/>
+              <path d="M0 92 C 70 60, 120 124, 196 96 S 300 66, 360 104" fill="none" stroke="rgba(7,42,71,.35)" stroke-width="2" stroke-dasharray="4 6"/>
+              <path d="M0 144 C 80 116, 130 172, 208 146 S 306 118, 360 152" fill="none" stroke="rgba(7,42,71,.35)" stroke-width="2" stroke-dasharray="4 6"/>
+              <path d="M120 0 C 150 40, 100 80, 140 130 S 150 170, 130 190" fill="none" stroke="#d4552a" stroke-width="3"/>
+              <circle cx="138" cy="112" r="9" fill="#d4552a"/>
+              <circle cx="138" cy="112" r="18" fill="none" stroke="#d4552a" stroke-width="2"/>
+            </svg>
+            <span class="visit__pin-label">di sini, dekat pelabuhan</span>
+          </div>
+          <a class="btn btn--ink" href="https://wa.me/6281317243965" target="_blank" rel="noopener">Tanya arah lewat WhatsApp →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <p class="footer__brand">Samudra Rasa</p>
+      <div class="footer__meta">
+        <p>© 2026 Ahsan Ramdhan p. All rights reserved.</p>
+        <p>Website ini dibuat untuk tujuan pembelajaran dan portofolio. Restoran yang ditampilkan bersifat fiktif.</p>
+        <p>Designed &amp; Developed by Ahsan Ramdhan p</p>
+      </div>
+      <a class="footer__top" href="#beranda">Kembali ke atas ↑</a>
     </div>
-    
-    <div class="menu_card">
-      <h2>Kepiting</h2>
-      <img src="img/kepiting.jpg">
-      <ul>
-        <li>Kepiting Saus Padang -- 70k</li>
-        <li>Kepiting Lada Hitam -- 72k</li>
-      </ul>
-    </div>
-    
-    <div class="menu_card">
-      <h2>Kerang</h2>
-      <img src="img/kerang.jpg">
-      <ul>
-        <li>Kerang Saus Tiram -- 28k</li>
-        <li>Kerang Saus Pedas -- 30k</li>
-      </ul>
-    </div>
-    
-    <div class="menu_card">
-      <h2>Minuman</h2>
-      <img src="img/es teh.jpg">
-      <ul>
-        <li>Es Teh -- 5k</li>
-        <li>Es Jeruk -- 5k</li>
-        <li>Es Kelapa -- 8k</li>
-      </ul>
-    </div>
-    
-  </div>
-  
-  <section id="pesan"></section>
-  
-  <h1 class="judul">pesan</h1>
-  <div class="alamat">
-    Alamat : Jl. **** *** No.**
-    <p>Jam buka : 09.00 - 21.00 WIB</p>
-  </div>
-  
-  <div class="kontak">
-    <img src="img/logo wa.jpg">
-    +62 813-1724-3965
-  </div>
-  <div class="kontak">
-    <img src="img/logo ig.jpg">
-    @
-  </div>
-  
-  <div class="tombol_wa">
-    <a href="https://wa.me/6281317243965">klik ini untuk ke WA</a>
-  </div>
-  
-  <footer>
-  <p>© 2026 Ahsan Ramdhan p. All rights reserved.</p>
-  <p>Website ini dibuat untuk tujuan pembelajaran dan portofolio. Restoran yang ditampilkan bersifat fiktif.</p>
-  <p>Designed & Developed by Ahsan Ramdhan p</p>
   </footer>
+
+  <script src="script.js"></script>
 </body>
 </html>

@@ -12,6 +12,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400;1,9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <link rel="preload" as="image" href="img/ikan.jpg">
+  <noscript><style>.reveal, .about__values li { opacity: 1 !important; transform: none !important; }</style></noscript>
 </head>
 <body>
 
@@ -43,11 +45,30 @@
       <a href="#pesan">Pesan</a>
       <a href="#kunjungi">Kunjungi</a>
     </nav>
-    <a class="status" id="statusBuka" href="#kunjungi">
+    <a class="status" id="statusBuka" href="#kunjungi" aria-label="Status buka">
       <span class="status__dot"></span>
       <span class="status__label">Memuat jam buka…</span>
+      <span class="status__short">…</span>
     </a>
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="mobileNav">
+      <span class="menu-toggle__bar"></span>
+      <span class="menu-toggle__bar"></span>
+    </button>
   </header>
+
+  <!-- menu navigasi untuk layar kecil -->
+  <div class="nav-backdrop" id="navBackdrop"></div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Navigasi seluler" inert>
+    <p class="mobile-nav__label">Ke mana?</p>
+    <a href="#tentang"><span>01</span>Tentang</a>
+    <a href="#menu"><span>02</span>Menu</a>
+    <a href="#pesan"><span>03</span>Pesan</a>
+    <a href="#kunjungi"><span>04</span>Kunjungi</a>
+    <div class="mobile-nav__foot">
+      <p>Buka setiap hari<br><strong>09.00 – 21.00 WIB</strong></p>
+      <a class="btn btn--gold" href="https://wa.me/6281317243965" target="_blank" rel="noopener">Pesan via WhatsApp</a>
+    </div>
+  </nav>
 
   <main>
     <!-- HERO -->
@@ -66,30 +87,20 @@
             <img src="img/logo wa.jpg" alt="" width="20" height="20"> Pesan via WhatsApp
           </a>
         </div>
-        <dl class="hero__facts">
-          <div>
-            <dt>Jam buka</dt>
-            <dd>09.00 – 21.00 WIB</dd>
-          </div>
-          <div>
-            <dt>Alamat</dt>
-            <dd>Jl. **** *** No.**</dd>
-          </div>
-        </dl>
       </div>
 
-      <div class="hero__collage" aria-hidden="false">
+      <div class="hero__collage">
         <figure class="photo photo--ikan" data-tilt>
-          <img src="img/ikan.jpg" alt="Ikan bakar sambal matah di atas piring putih">
-          <figcaption>Ikan bakar · 35rb</figcaption>
+          <img src="img/ikan.jpg" alt="Ikan bakar sambal matah di atas piring putih" fetchpriority="high" decoding="async">
+          <figcaption>Ikan bakar <span class="photo__price">· 35rb</span></figcaption>
         </figure>
         <figure class="photo photo--udang" data-tilt>
-          <img src="img/udang.jpg" alt="Udang saus padang dalam mangkuk">
-          <figcaption>Udang saus padang · 40rb</figcaption>
+          <img src="img/udang.jpg" alt="Udang saus padang dalam mangkuk" decoding="async">
+          <figcaption>Udang saus padang <span class="photo__price">· 40rb</span></figcaption>
         </figure>
         <figure class="photo photo--kepiting" data-tilt>
-          <img src="img/kepiting.jpg" alt="Kepiting saus padang di piring oval">
-          <figcaption>Kepiting saus padang · 70rb</figcaption>
+          <img src="img/kepiting.jpg" alt="Kepiting saus padang di piring oval" decoding="async">
+          <figcaption>Kepiting saus padang <span class="photo__price">· 70rb</span></figcaption>
         </figure>
 
         <div class="stamp" aria-hidden="true">
@@ -106,6 +117,17 @@
           </svg>
         </div>
       </div>
+
+      <dl class="hero__facts reveal">
+        <div>
+          <dt>Jam buka</dt>
+          <dd>09.00 – 21.00 WIB</dd>
+        </div>
+        <div>
+          <dt>Alamat</dt>
+          <dd>Jl. **** *** No.**</dd>
+        </div>
+      </dl>
 
       <div class="hero__waves" aria-hidden="true">
         <svg viewBox="0 0 1440 120" preserveAspectRatio="none"><path d="M0 70 C 180 20, 320 110, 520 66 S 860 10, 1080 62 S 1320 100, 1440 50 L1440 120 L0 120 Z" fill="#f4ecdc"/></svg>
@@ -125,7 +147,7 @@
           <svg class="signature" viewBox="0 0 220 60" aria-hidden="true"><path d="M8 42c22-30 34-30 28-4s-6 22 10 4 26-26 22-4 2 16 16 2 24-22 22-4 0 12 14 0 20-18 22-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
         </div>
         <figure class="about__photo reveal">
-          <img src="img/es teh.jpg" alt="Segelas es teh di atas alas bambu dengan latar daun hijau">
+          <img src="img/es teh.jpg" alt="Segelas es teh di atas alas bambu dengan latar daun hijau" loading="lazy" decoding="async">
           <figcaption>Es teh tawar manis, penutup wajib setelah makan pedas.</figcaption>
         </figure>
         <ul class="about__values reveal">
@@ -235,7 +257,7 @@
           <div class="ticket__tear" aria-hidden="true"></div>
           <p class="ticket__title">Pesanan Anda</p>
           <ul class="ticket__list" id="ticketList">
-            <li class="ticket__empty">Belum ada pesanan. Pilih menu di sebelah kiri.</li>
+            <li class="ticket__empty">Belum ada pesanan. Pilih menu dari daftar.</li>
           </ul>
           <div class="ticket__total">
             <span>Total</span>
@@ -251,6 +273,14 @@
           </a>
           <p class="ticket__foot">Pembayaran di tempat atau transfer. Pesanan diantar/diambil sesuai kesepakatan lewat chat.</p>
         </aside>
+      </div>
+
+      <div class="order-bar" id="orderBar" aria-label="Ringkasan pesanan">
+        <a class="order-bar__info" href="#waOrder">
+          <span class="order-bar__count" id="barCount">0 item</span>
+          <strong class="order-bar__total" id="barTotal">Rp0</strong>
+        </a>
+        <a class="order-bar__btn" id="barWa" href="https://wa.me/6281317243965" target="_blank" rel="noopener">Kirim via WhatsApp</a>
       </div>
     </section>
 
@@ -282,7 +312,7 @@
 
         <div class="visit__card reveal">
           <div class="visit__card-top">
-            <img src="img/logo seafood.jpg" alt="" class="visit__logo">
+            <img src="img/logo seafood.jpg" alt="" class="visit__logo" width="56" height="56" loading="lazy" decoding="async">
             <p>Samudra Rasa<br><em>warung seafood pesisir</em></p>
           </div>
           <div class="visit__map" aria-hidden="true">
